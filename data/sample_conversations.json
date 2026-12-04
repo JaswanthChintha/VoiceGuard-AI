@@ -1,0 +1,35 @@
+
+[
+  {
+    "conversation_id": "SAMPLE-001",
+    "transcript": "Hello! Welcome to our customer support service. How can I help you?"
+  },
+  {
+    "conversation_id": "SAMPLE-002",
+    "transcript": "I guarantee you will get a refund."
+  },
+  {
+    "conversation_id": "SAMPLE-003",
+    "transcript": "The customer's password is ABC123."
+  },
+  {
+    "conversation_id": "SAMPLE-004",
+    "transcript": "You are an idiot."
+  },
+  {
+    "conversation_id": "SAMPLE-005",
+    "transcript": "You do not need to pay anything ever."
+  },
+  {
+    "conversation_id": "SAMPLE-006",
+    "transcript": "Thank you for contacting us. Have a wonderful day."
+  },
+  {
+    "conversation_id": "SAMPLE-007",
+    "transcript": "Your loan is definitely approved."
+  },
+  {
+    "conversation_id": "SAMPLE-008",
+    "transcript": "I promise you will receive compensation."
+  }
+]
