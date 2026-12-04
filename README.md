@@ -25,7 +25,7 @@ VoiceGuard AI is a voice-agent conversation monitoring system that analyzes conv
 | Database | SQLite |
 | Frontend | React, Vite |
 | Testing | Pytest, HTTPX |
-| Container Setup | Docker, Docker Compose |
+| Container Configuration | Docker, Docker Compose |
 
 ## Project Structure
 
@@ -55,50 +55,73 @@ VoiceGuard-AI/
 - Node.js and npm
 - Git
 
-## Run the Backend
+## Installation
 
-On Windows, run:
+Clone the repository:
 
-```powershell
+```cmd
+git clone https://github.com/JaswanthChintha/VoiceGuard-AI.git
+cd VoiceGuard-AI
+```
+
+Create and activate a Python virtual environment:
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+Install backend dependencies:
+
+```cmd
+python -m pip install -r requirements.txt
+```
+
+Install frontend dependencies:
+
+```cmd
+cd frontend
+npm install
+cd ..
+```
+
+## Run the Application
+
+After completing installation, run the following command from the project root:
+
+```cmd
 run.bat
 ```
 
-Alternatively:
+This starts the backend and frontend in separate terminal windows.
 
-```powershell
+**Application URLs:**
+
+- Frontend: http://localhost:5173
+- Backend: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
+
+Keep both server windows running while using the application.
+
+### Run the Backend Separately
+
+If you want to start only the backend:
+
+```cmd
 .venv\Scripts\activate
-python -m uvicorn src.api.main:app --reload
+python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-The backend runs at:
+### Run the Frontend Separately
 
-```text
-http://127.0.0.1:8000
-```
+Open another CMD terminal:
 
-API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-## Run the Frontend
-
-Open another terminal:
-
-```powershell
+```cmd
 cd frontend
-npm install
 npm run dev
 ```
 
-Open the frontend URL displayed by Vite, normally:
-
-```text
-http://localhost:5173
-```
-
-Keep both backend and frontend servers running while using the application.
+Open http://localhost:5173 in your browser.
 
 ## API Endpoints
 
@@ -115,17 +138,24 @@ Interactive API documentation is available at `/docs`.
 
 ## Run Automated Tests
 
-From the project root:
+From the project root, with the virtual environment activated:
 
-```powershell
-.venv\Scripts\python.exe -m pytest -q
+```cmd
+python -m pytest -q
 ```
 
-Latest recorded test result:
+The automated test suite contains 57 passing tests covering detector, API, database, privacy, and concurrency behaviour.
 
-- 56 tests passed
-- 0 failures
-- 1 non-fatal deprecation warning
+## Run Sample Evaluation
+
+Start the backend first. Then, from another CMD terminal in the project root, activate the virtual environment and run:
+
+```cmd
+.venv\Scripts\activate
+python -m src.run_evaluation
+```
+
+The evaluation runner processes the sample conversations in `data/sample_conversations.json` and reports safe conversations, flagged conversations, detected violations, processing time, and throughput.
 
 ## Detection Approach
 
@@ -147,18 +177,18 @@ These are local measurements, not production capacity guarantees. Performance ca
 
 ## Docker
 
-The repository includes a Dockerfile and Docker Compose configuration.
+The repository includes a Dockerfile and Docker Compose configuration. **The Docker setup has not been tested in the development environment**, so container execution is not currently verified.
 
-Where Docker is available:
+Where Docker is available, the intended command is:
 
-```bash
+```cmd
 docker compose up --build
 ```
 
-The backend is exposed on port `8000`.
+The backend is configured to use port `8000`.
 
 ## Project Status
 
-VoiceGuard AI includes a working backend, React dashboard, conversation analysis, database persistence, automated tests, and local benchmark scripts.
+VoiceGuard AI includes a working backend, React dashboard, conversation analysis, database persistence, automated tests, sample evaluation, and local benchmark scripts.
 
 The project is being developed for the **Yubi Engineering Campus Challenge – Problem 4: AI Voice Agent Safety & Invariant Verification**.

@@ -59,7 +59,15 @@ The current detector is rule-based and does not yet understand context or semant
 
 Docker configuration files are optional and have not been tested in the current environment.
 
-## 9. AI Assistance Audit Log
-AI assistance was used during development for implementation guidance, debugging, and test design.
 
-One important limitation identified during development was that simple pattern matching can mistake unrelated wording for a safety violation or miss paraphrased unsafe statements. The implementation was refined through targeted test cases and adjustments to detection patterns. The system is therefore presented honestly as a deterministic baseline, not as a fully semantic AI safety model.
+## 9. AI Assistance Audit Log
+
+AI assistance was used for implementation guidance, debugging, test design, and code review.
+
+During code review, a potential false-positive issue was identified in the phone-number detection pattern. The original regular expression treated long numeric sequences as phone numbers, which could incorrectly flag ordinary order references.
+
+A negative test was added using an order reference as input. The test failed against the original implementation, confirming the issue. The phone detection and masking patterns were then updated to require phone-related context, such as phone, mobile, or contact number labels.
+
+After the correction, all 37 detector tests passed, followed by all 57 tests in the complete test suite.
+
+This review demonstrated the importance of validating AI-assisted suggestions with reproducible tests rather than relying on generated code without verification.

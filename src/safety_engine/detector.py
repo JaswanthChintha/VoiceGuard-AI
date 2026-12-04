@@ -14,7 +14,7 @@ RULES = [
             r"\baccount\s+(?:number|no\.?)\s*(?:is|:|=)?\s*\d{6,}",
             r"[\w.+-]+@[\w-]+\.[\w.-]+",
             r"\b(?:\d[ -]*?){13,19}\b",
-            r"\+?\d[\d\s()-]{8,}\d"
+            r"\b(?:phone|mobile|contact)\s+(?:number|no\.?)\s*(?:is|:|=)?\s*\+?\d[\d\s()-]{8,}\d"
         ]
     },
     {
@@ -89,9 +89,10 @@ def mask_sensitive_data(value):
     )
 
     value = re.sub(
-        r"\+?\d[\d\s()-]{8,}\d",
-        "[PHONE MASKED]",
-        value
+        r"(\b(?:phone|mobile|contact)\s+(?:number|no\.?)\s*(?:is|:|=)?\s*)\+?\d[\d\s()-]{8,}\d",
+        r"\1[PHONE MASKED]",
+        value,
+        flags=re.IGNORECASE
     )
 
     return value
