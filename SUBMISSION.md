@@ -6,8 +6,8 @@
 - **Participant:** Chinta Lakshmi Nivas Jaswanth
 - **Institution:** VIT-AP University
 - **Roll Number:** 23BCE9554
-- **GitHub Repository:** [Add repository URL]
-- **Frozen Commit SHA:** [Add after final GitHub commit]
+- **GitHub Repository:** https://github.com/JaswanthChintha/VoiceGuard-AI.git
+- **Frozen Commit SHA:** 10e04b2623db5b1239a9abee65cec317d526c600
 
 ## 2. Problem Definition
 AI voice agents can produce unsafe or misleading responses, make unauthorized promises, use abusive language, or expose sensitive personal information. VoiceGuard AI analyzes conversation transcripts and identifies potential safety violations.
